@@ -4,7 +4,7 @@ This is one of the many projects that came about thanks to the **[Can't Stop Col
 This wiki is a work in progress as we suss things out. It is a way to have a central location for sharing our ideas and thoughts on this project.
 
 ### The Problem
-> Communication across social workers and healthcare providers in real time is limited.  They believe a slack channel and some time of organizing function for those on the front line to share updates on what they are seeing would be very valuable.  Wouldn't be able to share sensitive information of course, but they thought even the sharing of resources and trends and building a community of encouragement would be appreciated.  Potentially something for OSU College of Public Health to champion or other social workers maybe a part of this group?
+> Communication across social workers and healthcare providers in real time is limited.  They believe a slack channel and some type of organizing function for those on the front line to share updates on what they are seeing would be very valuable.  Wouldn't be able to share sensitive information of course, but they thought even the sharing of resources and trends and building a community of encouragement would be appreciated.  Potentially something for OSU College of Public Health to champion or other social workers maybe a part of this group?
 
 ### Our Solution, _The Frontline_
 Helping communication across healthcare workers and providers in real time by allowing the frontline to share updates resources, and trends.
