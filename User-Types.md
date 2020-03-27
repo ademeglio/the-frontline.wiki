@@ -19,9 +19,18 @@ Please list different user types below for consideration for _The Frontline_.
 * Physical Therapy & Occupational Therapy (Could be condensed)
 
 * Surgery 
+
 * Social Workers & Therapist: LPC, LMFT, CTRS, MT-BC (condensed) 
 
 * Speech Language Pathologist
+
+* Nurses Aides
+
+* Hospitalists
+
+* Pediatricians
+
+* Hospital Administrators
 
 
 
