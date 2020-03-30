@@ -1,3 +1,13 @@
+## Monday, March 30, 2020 
+### Notes
+- Anthony has been reaching out to other members on the team to see where they can assist.
+- Anthony & Eva worked on determining a url to use for the information page that will eventually come. Deluxe is offering Can't Stop Columbus 10 domains for free and we didn't want to miss out.
+- Hosting will be provided by Media Temple at no cost for a year.
+- Anthony worked on the Google Sheets workbook tracking who is on the Frontline team, CSC Support Team as well as a list of important links.
+- Anthony had a meeting with Josh H., our CSC Project Success Advocate.
+  - Sent Josh link to the Wiki
+  - Sent Josh link to the project Stake Holders Map
+- Anthony spent some time updating the Wiki and organizing some of the open issues.
 ## Friday, March 27, 2020 Initial Meeting Notes
 ### In Attendance
 Anthony, Braden, Eugene, Merry
