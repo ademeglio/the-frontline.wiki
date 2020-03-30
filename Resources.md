@@ -18,3 +18,13 @@
 - Reddit: [Megathread: COVID-19/SARS-CoV-2 - March 27th 2020](https://www.reddit.com/r/medicine/comments/fpx6mz/megathread_covid19sarscov2_march_27th_2020/?utm_source=share&utm_medium=ios_app&utm_name=iossmf)
 - Reddit: [Residency • r/Residency](https://www.reddit.com/r/Residency/)
 
+## Application Solutions
+### Slack
+
+### Word Press
+- https://preview.themeforest.net/item/onecommunity-buddypress-theme/full_screen_preview/3713046?_ga=2.12874807.189295648.1585085462-405978729.1564675201
+- [AppPresser](https://apppresser.com/?SSAID=1339713). Plugin that can take the data available in a WP site and turn it into an app.
+  - [Sample](https://apps.apple.com/us/app/presschat/id987583681)
+- Sample App Angie M. presented as an [option](https://dev-essentialnetwork.pantheonsite.io/).
+
+### What's App
