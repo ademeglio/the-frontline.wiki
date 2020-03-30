@@ -20,6 +20,7 @@
 
 ## Application Solutions
 ### Slack
+TBD
 
 ### Word Press
 - https://preview.themeforest.net/item/onecommunity-buddypress-theme/full_screen_preview/3713046?_ga=2.12874807.189295648.1585085462-405978729.1564675201
@@ -28,3 +29,4 @@
 - Sample App Angie M. presented as an [option](https://dev-essentialnetwork.pantheonsite.io/).
 
 ### What's App
+TBD
