@@ -7,6 +7,7 @@ Anthony, Braden, Eugene, Merry
 - Merry, who has first hand experience in the Social Workers field helped paint a big picture of some of the challenges Social Workers face.
   - Frustrations with the Electronic Medical Record (EMR) charting system. Not all information that is needed is available. _EMR systems: Epic; HCS; WellSky_
   - Confirmed that a mobile solution is a must because of current staffing issues which could potentially get worse as the pandemic gets worse.
+- There are some concerns that Slack may be too complicated for users.
 - We discussed a third application option, What's App messaging platform. 
   It uses phone #; messages through chat channels.
 - There was an idea to have any Social Workers (or Medical Staff) that have been quarantined to act as moderators. They will most likely want to stay in the fight one way or another.
