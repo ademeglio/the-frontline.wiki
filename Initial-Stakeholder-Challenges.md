@@ -1,4 +1,4 @@
-### March 27, 2020 Call with Mike Corey who originally brought the idea to Can't Stop Columbus
+### March 27, 2020 Call with Mike C. who originally brought the idea to Can't Stop Columbus
 A little background. This idea was originally discussed by a panel discussing technology and social workers (SW) back in early February 2020 hosted by the Columbus Foundation. National Association of Social Workers, Ohio Chapter.
 
 The panel discussed the current challenges that social workers face. 
