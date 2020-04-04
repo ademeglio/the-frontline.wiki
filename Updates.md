@@ -1,3 +1,12 @@
+## Friday, April 3, 2020
+### Notes
+_Detailed notes can be found in Google Drive_
+- We are not having luck with leads responding to the interview request emails.
+- We are going to create a survey/form that will be quick and easy for leads to complete and add an invite to setup an interview if they are so interested.
+- We are going to research an alternative to Slack called Mattermost, and setup a test instance.
+- We approved the final logo design.
+- We decided on the design for an information webpage for users. _Mobile & Desktop views_
+
 ## Monday, March 30, 2020 
 ### Notes
 - Anthony has been reaching out to other members on the team to see where they can assist.
