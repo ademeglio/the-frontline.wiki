@@ -28,13 +28,13 @@
 In our initial case, we are initially setting up Docker in [Swarm Mode](https://docs.docker.com/engine/swarm/). For high availability, it is recommend to set up a multiple node Swarm or use another orchestration system such as [Kubernetes](https://kubernetes.io/). 
 
 ### Networks
-_Resource: [docker network create](https://docs.docker.com/engine/reference/commandline/network_create/)
+_Resource: [docker network create](https://docs.docker.com/engine/reference/commandline/network_create/)_
 Create the following bridge networks:  
 `docker network create traefik-public`  
 `docker network create mattermost-db`
 
 ### Volumes
-_Resource: [docker volume create](https://docs.docker.com/engine/reference/commandline/volume_create/)
+_Resource: [docker volume create](https://docs.docker.com/engine/reference/commandline/volume_create/)_
 Create the following volumes:  
 `docker volume create traefik-certs` to store generated ssl certificates.  
 `docker volume create traefik-configs` to store Traefik configuration files.  
