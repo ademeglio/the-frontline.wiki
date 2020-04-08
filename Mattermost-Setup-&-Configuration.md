@@ -36,7 +36,7 @@ Create the following bridge networks:
 Network                                                 | Description
 --------------------------------------------------------|---------------------------------  
 `docker network create --driver=overlay traefik-public` | External facing networks 
-`docker network create mattermost-db`                   | Internal network App <> Database
+`docker network create --driver=overlay mattermost-db`  | Internal network App <> Database
 
 ### Create Volumes
 - _Resource: [docker volume create](https://docs.docker.com/engine/reference/commandline/volume_create/)_  
