@@ -53,13 +53,17 @@ After you create the `mattermost-data` volume, you will need to log into the ser
 `mkdir -p /var/lib/docker/volumes/mattermost-data/_data/{cert,config,data,logs,plugins}`
 
 ### Environment Variables
-Variable            | Description
---------------------|------------
-HOST_TRAEFIK        | URL to reach Traefik's Dashboard.
-CERT_RESOLVER_A     | Traefik Certificate Resolver #1.
-USERNAME_PASSWORD   | Username and Hashed Password for Traefik Basic Authentication.
-MM_DB_USER          | Mattermost Database User
-MM_DB_USER_PASSWORD | Mattermost Database User Password
+Variable                  | Description
+--------------------------|-----------------------------------------------------------------
+HOST_TRAEFIK              | URL to reach Traefik's Dashboard.
+CERT_RESOLVER_A           | Traefik Certificate Resolver #1. Production
+CERT_RESOLVER_B           | Traefik Certificate Resolver #2. Staging
+PROXY_USERNAME_PASSWORD   | Username and Hashed Password for Traefik Basic Authentication.
+MM_DB_USER                | Mattermost Database User
+MM_DB_USER_PASSWORD       | Mattermost Database User Password
+HOST_MATTERMOST           | URL to reach Mattermost App (Ex. _mattermost.frontlineinfo.com_)
+MM_USER                   | Mattermost User
+MM_PASSWORD               | Mattermost User Password
 
 ### Misc.
 - Add a label to the swarm manager:  
