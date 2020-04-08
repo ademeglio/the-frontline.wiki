@@ -49,7 +49,7 @@ Volume                                 | Description
 `docker volume create mattermost-db`   | Store Mattermost MySQL database files.
 `docker volume create mattermost-data` | Store Mattermost data files  
 
-After you create the `mattermost-data` volume, you will need to log into the server and add the following directories:
+After you create the `mattermost-data` volume, you will need to log into the server and add the following directories:  
 `mkdir -p /var/lib/docker/volumes/mattermost-data/_data/{cert,config,data,logs,plugins}`
 
 ### Environment Variables
