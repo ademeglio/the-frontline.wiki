@@ -3,7 +3,7 @@
 
 ## What is needed?
 - Mattermost Server. _We are currently using Enterprise configured as Team Edition_
-- Mattermost DB. Instance of MySQL
+- Mattermost DB. Instance of MySQL or PostGreSQL
 - Mattermost Push Notification Service. 
     - Resource: https://docs.mattermost.com/overview/faq.html#tpns
 - Mattermost Client Applications
@@ -25,20 +25,29 @@
 ## Configure Server
 
 ## Configure Docker Environment
-In our initial case, we are initially setting up Docker in [Swarm Mode](https://docs.docker.com/engine/swarm/). For high availability, it is recommend to set up a multiple node Swarm or use another orchestration system such as [Kubernetes](https://kubernetes.io/). 
+In our initial case, we are initially setting up Docker in [Swarm Mode](https://docs.docker.com/engine/swarm/). For high availability, it is recommend to set up a multiple node Swarm or use another orchestration system such as [Kubernetes](https://kubernetes.io/).
 
-### Networks
-_Resource: [docker network create](https://docs.docker.com/engine/reference/commandline/network_create/)_
-Create the following bridge networks:  
-`docker network create traefik-public`  
-`docker network create mattermost-db`
+_We are going to assume you are familiar with Docker and Docker Swarm Mode. If you need to set one up, please take a look at the [Docker Documentation](https://docs.docker.com)._ 
 
-### Volumes
-_Resource: [docker volume create](https://docs.docker.com/engine/reference/commandline/volume_create/)_
+### Create Networks
+- _Resource: [docker network create](https://docs.docker.com/engine/reference/commandline/network_create/)_ 
+ 
+Create the following bridge networks:
+Network                                | Description
+---------------------------------------|---------------------------------  
+`docker network create traefik-public` | External facing networks 
+`docker network create mattermost-db`  | Internal network App <> Database
+
+### Create Volumes
+- _Resource: [docker volume create](https://docs.docker.com/engine/reference/commandline/volume_create/)_  
+
 Create the following volumes:  
-`docker volume create traefik-certs` to store generated ssl certificates.  
-`docker volume create traefik-configs` to store Traefik configuration files.  
-`docker volume create mattermost-db` to store Mattermost MySQL database files.  
+Volume                                 | Description
+---------------------------------------|--------------------------------------
+`docker volume create traefik-certs`   | Store generated ssl certificates.  
+`docker volume create traefik-configs` | Store Traefik configuration files.  
+`docker volume create mattermost-db`   | Store Mattermost MySQL database files.
+`docker volume create mattermost-data` | Store Mattermost data files  
 
 ### Environment Variables
 Variable          | Description
