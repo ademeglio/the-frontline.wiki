@@ -33,10 +33,10 @@ _We are going to assume you are familiar with Docker and Docker Swarm Mode. If y
 - _Resource: [docker network create](https://docs.docker.com/engine/reference/commandline/network_create/)_ 
  
 Create the following bridge networks:
-Network                                | Description
----------------------------------------|---------------------------------  
-`docker network create traefik-public` | External facing networks 
-`docker network create mattermost-db`  | Internal network App <> Database
+Network                                                 | Description
+--------------------------------------------------------|---------------------------------  
+`docker network create --driver=overlay traefik-public` | External facing networks 
+`docker network create mattermost-db`                   | Internal network App <> Database
 
 ### Create Volumes
 - _Resource: [docker volume create](https://docs.docker.com/engine/reference/commandline/volume_create/)_  
@@ -53,11 +53,19 @@ After you create the `mattermost-data` volume, you will need to log into the ser
 `mkdir -p /var/lib/docker/volumes/mattermost-data/_data/{cert,config,data,logs,plugins}`
 
 ### Environment Variables
-Variable          | Description
-------------------|------------
-HOST_TRAEFIK      | URL to reach Traefik's Dashboard.
-CERT_RESOLVER_A   | Traefik Certificate Resolver #1.
-USERNAME_PASSWORD | Username and Hashed Password for Traefik Basic Authentication.
- 
+Variable            | Description
+--------------------|------------
+HOST_TRAEFIK        | URL to reach Traefik's Dashboard.
+CERT_RESOLVER_A     | Traefik Certificate Resolver #1.
+USERNAME_PASSWORD   | Username and Hashed Password for Traefik Basic Authentication.
+MM_DB_USER          | Mattermost Database User
+MM_DB_USER_PASSWORD | Mattermost Database User Password
+
+### Misc.
+- Add a label to the swarm manager:  
+1. Store the node ID of the swarm manager and store it in an environment variable:  
+      `export NODE_ID=$(docker info -f '{{.Swarm.NodeID}}')`
+2. Create a tag in the node so that Traefik is always deployed to the same node and uses the existing volume:  
+      `docker node update --label-add traefik=true $NODE_ID`
 ## Configure Reverse Proxy
 
