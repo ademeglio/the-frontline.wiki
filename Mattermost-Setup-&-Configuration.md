@@ -52,18 +52,19 @@ Volume                                 | Description
 After you create the `mattermost-data` volume, you will need to log into the server and add the following directories:  
 `mkdir -p /var/lib/docker/volumes/mattermost-data/_data/{cert,config,data,logs,plugins}`
 
+Next, because the application is not run as a `root` user, you have to update the UID/GID, which by default are `2000`.  
+`chown -R 2000:2000 /var/lib/docker/volumes/mattermost_data/_data/`
+
 ### Environment Variables
 Variable                  | Description
 --------------------------|-----------------------------------------------------------------
-HOST_TRAEFIK              | URL to reach Traefik's Dashboard.
+HOST_PROXY                | URL to reach Traefik's Dashboard.
+HOST_MATTERMOST           | URL to reach Mattermost App (Ex. _mattermost.frontlineinfo.com_)
 CERT_RESOLVER_A           | Traefik Certificate Resolver #1. Production
 CERT_RESOLVER_B           | Traefik Certificate Resolver #2. Staging
 PROXY_USERNAME_PASSWORD   | Username and Hashed Password for Traefik Basic Authentication.
-MM_DB_USER                | Mattermost Database User
-MM_DB_USER_PASSWORD       | Mattermost Database User Password
-HOST_MATTERMOST           | URL to reach Mattermost App (Ex. _mattermost.frontlineinfo.com_)
-MM_USER                   | Mattermost User
-MM_PASSWORD               | Mattermost User Password
+MM_USER                   | Mattermost Database User
+MM_USER_PASSWORD          | Mattermost Database User Password
 
 ### Misc.
 - Add a label to the swarm manager:  
@@ -71,5 +72,6 @@ MM_PASSWORD               | Mattermost User Password
       `export NODE_ID=$(docker info -f '{{.Swarm.NodeID}}')`
 2. Create a tag in the node so that Traefik is always deployed to the same node and uses the existing volume:  
       `docker node update --label-add traefik=true $NODE_ID`
-## Configure Reverse Proxy
 
+## Configure Reverse Proxy
+The settings in the docker-compose file should be fine. Traefik services load-balancer is set to port `8000`.
