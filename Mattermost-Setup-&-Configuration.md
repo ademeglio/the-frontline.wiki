@@ -59,7 +59,7 @@ Temporarily change to the root user, `su`.
 `chown -R 2000:2000 /var/lib/docker/volumes/mattermost_data/_data/`
 
 Remember to move the `traefik.yml` file to the `traefik-configs` volume.  
-`mv /home/user/traefik/traefik.yml /var/lib/docker/volumes/traefik-configs/_data/`
+`mv /home/user/apps/traefik/traefik.yml /var/lib/docker/volumes/traefik-configs/_data/`
 and then return to your user account by typing `exit`.  
 
 - _Resource: [docker volume create](https://docs.docker.com/engine/reference/commandline/volume_create/)_  
@@ -89,10 +89,10 @@ Make any adjustments to the docker compose files that are necessary for your con
 _Did you set your environment variables?_  
 
 Initiate the Traefik stack first.  
-`docker stack deploy --with-registry-auth --resolve-image always --prune --compose-file=/home/user/traefik/docker-compose-proxy-review.yml`
+`docker stack deploy --with-registry-auth --resolve-image always --prune --compose-file=/home/user/apps/traefik/docker-compose-proxy-review.yml traefik`
 
 Next initiate the Mattermost stack.
-`docker stack deploy --with-registry-auth --resolve-image always --prune --compose-file=/home/user/traefik/docker-compose-mattermost-review.yml`
+`docker stack deploy --with-registry-auth --resolve-image always --prune --compose-file=/home/user/aps/mattermost/docker-compose-mattermost-review.yml mattermost`
 
 ## Resources
 - [Mattermost Documentation](https://docs.mattermost.com/guides/administrator.html)
