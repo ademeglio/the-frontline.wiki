@@ -20,7 +20,18 @@
 ## Configure Server
 - Need to look at my older notes for configuring CentOS 7; Docker; Firewall; etc...
 
-## Configure Docker Environment
+### Application Folders
+Under a user that is not, root ;-)
+Create two application folders on the manager node:  
+`mkdir {mattermost,traefik}`  
+Copy the docker-compose files to the server. In my case, I used SCP and put the files directly into their application folders.  
+
+`scp docker-compose-proxy-review.yml traefik.yml user@server:/home/user/traefik/`  
+_Note, you will need to move `traefik.yml` into the correct volume listed below after it is created._  
+
+`scp docker-compose-mattermost-review.yml user@server:/home/user/mattermost/`
+
+### Configure Docker Environment
 In our initial case, we are initially setting up Docker in [Swarm Mode](https://docs.docker.com/engine/swarm/). For high availability, it is recommend to set up a multiple node Swarm or use another orchestration system such as [Kubernetes](https://kubernetes.io/).
 
 _We are going to assume you are familiar with Docker and Docker Swarm Mode. If you need to set one up, please take a look at the [Docker Documentation](https://docs.docker.com)._ 
@@ -42,12 +53,15 @@ Volume                                 | Description
 After you create the `mattermost-data` volume, you will need to log into the server and add the following directories:  
 `mkdir -p /var/lib/docker/volumes/mattermost-data/_data/{cert,config,data,logs,plugins}`
 
-Next, because the application is not run as a `root` user, you have to update the UID/GID, which by default are `2000`.  
+Since the Mattermost application is not run as a `root` user in the container, you have to update the UID/GID, which by default are `2000`.  
 `chown -R 2000:2000 /var/lib/docker/volumes/mattermost_data/_data/`
+
+Remember to move the `traefik.yml` file to the `traefik-configs` volume.  
+`mv /home/user/traefik/traefik.yml /var/lib/docker/volumes/traefik-configs/_data/`
 
 - _Resource: [docker volume create](https://docs.docker.com/engine/reference/commandline/volume_create/)_  
 
-### Environment Variables
+### Set Environment Variables
 Variable                  | Description
 --------------------------|-----------------------------------------------------------------
 HOST_PROXY                | URL to reach Traefik's Dashboard.
@@ -66,7 +80,16 @@ Add a label to the swarm manager:
       `docker node update --label-add traefik=true $NODE_ID`
 
 ## Configure Reverse Proxy
-The settings in the docker-compose file should be fine. Traefik services load-balancer is set to port `8000`.
+Make any adjustments to the docker compose files that are necessary for your configurations. Note, the Mattermost port is preset to the default port `8000`.
+
+## Start Up
+_Did you set your environment variables?_  
+
+Initiate the Traefik stack first.  
+`docker stack deploy --with-registry-auth --resolve-image always --prune --compose-file=/home/user/traefik/docker-compose-proxy-review.yml`
+
+Next initiate the Mattermost stack.
+`docker stack deploy --with-registry-auth --resolve-image always --prune --compose-file=/home/user/traefik/docker-compose-mattermost-review.yml`
 
 ## Resources
 - [Mattermost Documentation](https://docs.mattermost.com/guides/administrator.html)
