@@ -51,7 +51,7 @@ Volume                                 | Description
 `docker volume create mattermost-data` | Store Mattermost data files  
 
 After you create the `mattermost-data` volume, you will need to log into the server and add the following directories:  
-`mkdir -p /var/lib/docker/volumes/mattermost-data/_data/{cert,config,data,logs,plugins}`
+`sudo mkdir -p /var/lib/docker/volumes/mattermost-data/_data/{cert,config,data,logs,plugins}`
 
 Since the Mattermost application is not run as a `root` user in the container, you have to update the UID/GID, which by default are `2000`.  
 `chown -R 2000:2000 /var/lib/docker/volumes/mattermost_data/_data/`
