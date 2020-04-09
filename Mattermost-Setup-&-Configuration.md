@@ -23,13 +23,13 @@
 ### Application Folders
 Under a user that is not, root ;-)
 Create two application folders on the manager node:  
-`mkdir {mattermost,traefik}`  
+`mkdir /home/user/apps/{mattermost,traefik}`  
 Copy the docker-compose files to the server. In my case, I used SCP and put the files directly into their application folders.  
 
-`scp docker-compose-proxy-review.yml traefik.yml user@server:/home/user/traefik/`  
+`scp docker-compose-proxy-review.yml traefik.yml user@server:/home/user/apps/traefik/`  
 _Note, you will need to move `traefik.yml` into the correct volume listed below after it is created._  
 
-`scp docker-compose-mattermost-review.yml user@server:/home/user/mattermost/`
+`scp docker-compose-mattermost-review.yml user@server:/home/user/apps/mattermost/`
 
 ### Configure Docker Environment
 In our initial case, we are initially setting up Docker in [Swarm Mode](https://docs.docker.com/engine/swarm/). For high availability, it is recommend to set up a multiple node Swarm or use another orchestration system such as [Kubernetes](https://kubernetes.io/).
