@@ -43,20 +43,22 @@ Network                                                 | Description
 `docker network create --driver=overlay mattermost-db`  | Internal network App <> Database
 - _Resource: [docker network create](https://docs.docker.com/engine/reference/commandline/network_create/)_ 
 ### Create Volumes
-Volume                                 | Description
----------------------------------------|--------------------------------------
-`docker volume create traefik-certs`   | Store generated ssl certificates.  
-`docker volume create traefik-configs` | Store Traefik configuration files.  
-`docker volume create mattermost-db`   | Store Mattermost MySQL database files.
-`docker volume create mattermost-data` | Store Mattermost data files  
+Volume                                    | Description
+------------------------------------------|--------------------------------------
+`docker volume create traefik-certs`      | Store generated ssl certificates.  
+`docker volume create traefik-configs`    | Store Traefik configuration files.  
+`docker volume create mattermost-db`      | Store Mattermost MySQL database files.
+`docker volume create mattermost-config`  | Store Mattermost configuration file.
+`docker volume create mattermost-data`    | Store Mattermost data files.
+'docker volume create mattermost-logs`    | Store Mattermost Log file.
+'docker volume create mattermost-plugins` | Store Mattermost plugins.  
 
-After you create the `mattermost-data` volume, you will need to log into the server and add the following directories:  
-`sudo mkdir -p /var/lib/docker/volumes/mattermost-data/_data/{cert,config,data,logs,plugins}`
+After you create the `mattermost-config`, `mattermost-data`, `mattermost-logs`, and `mattermost-plugins` volumes, you will need to log into the server and update the UID/GID for each volume `_data` directory.  
 
 Since the Mattermost application is not run as a `root` user in the container, you have to update the UID/GID, which by default are `2000`.  
 
 Temporarily change to the root user, `su`.  
-`chown -R 2000:2000 /var/lib/docker/volumes/mattermost_data/_data/`
+`chown -R 2000:2000 /var/lib/docker/volumes/{volume from above}/_data/`
 
 Remember to move the `traefik.yml` file to the `traefik-configs` volume.  
 `mv /home/user/apps/traefik/traefik.yml /var/lib/docker/volumes/traefik-configs/_data/`
