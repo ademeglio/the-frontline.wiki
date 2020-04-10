@@ -67,8 +67,6 @@ and then return to your user account by typing `exit`.
 ### Set Environment Variables
 Variable                  | Description
 --------------------------|-----------------------------------------------------------------
-HOST_PROXY                | URL to reach Traefik's Dashboard.
-HOST_MATTERMOST           | URL to reach Mattermost App (Ex. _mattermost.frontlineinfo.com_)
 CERT_RESOLVER_A           | Traefik Certificate Resolver #1. Production
 CERT_RESOLVER_B           | Traefik Certificate Resolver #2. Staging
 PROXY_USERNAME_PASSWORD   | Username and Hashed Password for Traefik Basic Authentication.
@@ -82,8 +80,10 @@ Add a label to the swarm manager:
 2. Create a tag in the node so that Traefik is always deployed to the same node and uses the existing volume:  
       `docker node update --label-add traefik=true $NODE_ID`
 
-## Configure Reverse Proxy
-Make any adjustments to the docker compose files that are necessary for your configurations. Note, the Mattermost port is preset to the default port `8000`.
+## Update `docker-compose-*.yml` files
+Make any adjustments to the docker compose files that are necessary for your configurations. 
+  - Update the host manually. This can't be an environment variable because Traefik uses it to create the CA Certificate with Let's Encrypt.  
+_Note, the Mattermost port is preset to the default port `8000`._
 
 ## Start Up
 _Did you set your environment variables?_  
